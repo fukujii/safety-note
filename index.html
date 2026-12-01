@@ -282,6 +282,15 @@ footer .cols{grid-template-columns:1fr}
 section{padding-top:44px}
 }
 @media (max-width:520px){.cats{grid-template-columns:1fr}}
+
+.news-list{display:grid;gap:14px}
+.news-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.news-meta{display:flex;gap:10px;align-items:center;font-size:.85rem;color:var(--ink-soft);margin-bottom:6px;flex-wrap:wrap}
+.news-src{background:var(--teal-soft);color:var(--teal-deep);border-radius:999px;padding:1px 10px;font-weight:700}
+.news-item h3{margin:0 0 6px;font-size:1.05rem;line-height:1.5}
+.news-item h3 a{color:var(--ink);text-decoration:none}
+.news-item h3 a:hover{color:var(--accent-ink);text-decoration:underline}
+.news-item p{margin:0;color:var(--ink-soft);line-height:1.7}
 </style>
 </head>
 <body>
@@ -290,6 +299,7 @@ section{padding-top:44px}
 <a href="#seats">両側の視点</a>
 <a href="#categories">カテゴリ</a>
 <a href="#featured">公開中の記事</a>
+<a href="#news">ニュース</a>
 <a href="#index">記事一覧</a>
 <a href="#quick">選任・教育 早見表</a>
 <a href="#about">運営者について</a>
@@ -356,6 +366,33 @@ section{padding-top:44px}
 <p>看板は「発注者の安全衛生」。カテゴリを選ぶと、下の記事一覧が絞り込まれます。</p>
 </div>
 <div class="cats" id="catGrid"></div>
+</div>
+</section>
+
+<!-- 安全衛生ニュース -->
+<section id="news">
+<div class="wrap">
+<div class="sec-head">
+<h2>安全衛生ニュース</h2>
+<p>建設業の安全衛生に関わる公的な発表を、出典へのリンク付きで短く紹介します。本文は要約です。正確な内容は出典でご確認ください。</p>
+</div>
+<div class="news-list">
+<article class="news-item">
+<div class="news-meta"><time datetime="2026-12-01">2026年12月1日</time><span class="news-src">建設業労働災害防止協会</span></div>
+<h3><a href="https://www.kensaibou.or.jp/public_relations/various_canpain/03end_year_safety_week.html" target="_blank" rel="noopener">建設業年末年始労働災害防止強調期間が始まりました（2027年1月15日まで）</a></h3>
+<p>建災防が毎年行う強調期間が12月1日から始まりました。スローガンは「無事故の歳末 明るい正月」。長期休業前の焦りや、休業明けに気持ちの切換えが追い付かない中での不安全行動に、特別の配慮が求められる時期です。実施要領では、作業所閉所中の連絡体制や立入禁止、火災防止の確認も挙げられています。</p>
+</article>
+<article class="news-item">
+<div class="news-meta"><time datetime="2026-10-28">2026年10月28日</time><span class="news-src">厚生労働省</span></div>
+<h3><a href="https://rikusai.or.jp/wp-content/uploads/2026/03/sokuhou_202610.pdf" target="_blank" rel="noopener">令和8年1〜9月の労働災害（速報）――建設業の死亡者は140人、前年同期より10.3%減</a></h3>
+<p>厚生労働省の速報では、建設業の死亡者は140人（前年同期156人）、休業4日以上の死傷者は8,528人（同3.0%減）でした。一方、全産業の死傷者は91,642人と4.8%増え、転倒や「動作の反動・無理な動作」の増加が目立ちます。数値は速報値で、後日の報告で変わることがあります。</p>
+</article>
+<article class="news-item">
+<div class="news-meta"><time datetime="2025-05-14">2025年5月14日</time><span class="news-src">厚生労働省</span></div>
+<h3><a href="https://www.mhlw.go.jp/web/t_doc?dataId=00tc9164&dataType=1&pageNo=1" target="_blank" rel="noopener">労働安全衛生法の令和7年改正――2026年4月1日に「作業従事者」の概念が導入されます</a></h3>
+<p>令和7年改正（法律第33号）で、労働者と個人事業者等を合わせた「作業従事者」の概念が導入され、2026年4月1日に施行されます。元方事業者の技術上の指導措置（第29条の2）や作業間の連絡調整（第30条）などの対象が広がります。第3条第3項には「作業方法」「納期」も明記されました。当サイトの記事1・記事5の内容にも関わる改正です。</p>
+</article>
+</div>
 </div>
 </section>
 
