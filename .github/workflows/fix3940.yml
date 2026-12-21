@@ -1,0 +1,35 @@
+name: Add images to articles 39 and 40
+"on": workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add article 39 and 40 images
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path("index.html")
+          s = p.read_text(encoding="utf-8")
+          old39 = 'body:"<p>屋根の雪下ろしは、'
+          new39 = 'body:"<p><img src=\\"article39/slide.jpg\\" alt=\\"雪下ろしの墜落—屋根に上がる前に、命綱とはしごをイメージ\\"></p><p>屋根の雪下ろしは、'
+          old40 = "body:'<p>冬の朝、はしごの踏み桟に"
+          new40 = "body:'<p><img src=\"article40/slide.jpg\" alt=\"凍結したはしご—踏み桟の氷は、登る前に取るイメージ\"></p><p>冬の朝、はしごの踏み桟に"
+          assert s.count(old39) == 1, s.count(old39)
+          assert s.count(old40) == 1, s.count(old40)
+          assert "article39/slide.jpg" not in s
+          assert "article40/slide.jpg" not in s
+          s = s.replace(old39, new39).replace(old40, new40)
+          p.write_text(s, encoding="utf-8")
+          print("done")
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/fix3940.yml
+          git add index.html
+          git commit -m "Add images to articles 39 and 40"
+          git push
