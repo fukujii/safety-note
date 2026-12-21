@@ -1,0 +1,44 @@
+name: Publish article 48
+"on": workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Insert article 48 into index.html
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          p = pathlib.Path("index.html")
+          s = p.read_text(encoding="utf-8")
+          assert 'key:"a48"' not in s
+          assert "\na48:{" not in s
+          list_line = ' {n:48, cat:"c4", t:"雪道の歩き方――小さく、平らに、両手を空けて", st:"open", key:"a48", p:"雪道では踏み固められた雪や薄く凍った場所が混ざり、いつもの歩幅で急ぐと転倒しやすい。通路の整備と履物、小さく平らな歩き方、両手を空ける工夫を整理する。"},\n'
+          matches = list(re.finditer(r'^ \{n:(\d+), cat:"c\d".*\n', s, re.M))
+          assert matches
+          last = max(matches, key=lambda m: int(m.group(1)))
+          print("insert LIST after", last.group(1))
+          s = s[:last.end()] + list_line + s[last.end():]
+          block = """a48:{
+           tag:"災害・ヒヤリ事例の読み解き",
+           title:"雪道の歩き方――小さく、平らに、両手を空けて",
+           meta:"カテゴリ: 災害・ヒヤリ事例の読み解き ／ 根拠: 労働安全衛生規則第540条・第541条・第558条",
+           body:`<p><img src="article48/slide.jpg" alt="雪道の歩き方――小さく、平らに、両手を空けてイメージ"></p><p>雪道では、踏み固められた雪、薄く凍った場所、新雪の下の段差が混ざっています。いつもの歩幅で急ぐと、かかとから着いた足が前に滑り、手をつく間もなく転ぶことがあります。雪道の転倒は、歩き方だけの問題ではなく、通路の整備と履物、歩く人の動作をそろえることで減らせる災害です。</p><p>法定の措置として、安衛則第540条は、事業者に、作業場に通ずる場所及び作業場内に労働者が使用するための安全な通路を設け、常時有効に保持することを求めています。第541条は、事業者に、通路には正常の通行を妨げない程度に採光又は照明の方法を講じることを求めています。ただし、坑道や常時通行の用に供しない地下室等で、通行する労働者に適当な照明具を所持させるときは除かれます。第558条は、事業者に、作業中の労働者について、通路等の構造又は当該作業の状態に応じて安全靴その他の適当な履物を定め、使用させることを求めています。第2項は、使用を命じられた労働者にも、その履物の使用を求めています。歩き方の工夫は、こうした通路と履物の整備の上に重ねる実務です。</p><p>実務では、まず除雪や砂まきをした決められた通路を歩き、近道をせず、車両の通る場所を横切らないようにします。靴底がすり減っていないか確かめ、事業者が定めた滑りにくい履物を使います。歩幅を小さくし、足の裏全体を平らに着けて、重心を少し前に置き、急がずに歩きます。両手はポケットに入れず空けておき、荷物は両手で抱えず、台車や複数人での運搬に替えます。階段や段差では手すりを使い、凍った鉄板、マンホールのふた、塗装面、雪で隠れた溝に注意します。暗い場所では照明を確かめ、滑りやすい場所を見つけたら、通る前に知らせて砂まきや立入禁止につなげます。</p><p>雪道を歩く前に、「通路・履物・歩幅」の3つを確かめましょう。通路が整っていない、履物の裏がすり減っている、急いで大きな歩幅になっている――どれか一つでもあれば、そのまま進まず立ち止まり、通路の不備は管理者に知らせましょう。</p><p>※本記事は一般的な実務解説で、個別事案の法的助言ではありません。出典：労働安全衛生規則第540条・第541条・第558条（2026-12-21確認）※イメージ図</p>`
+          },
+          """
+          marker = "const ARTICLES={\n"
+          i = s.index(marker) + len(marker)
+          s = s[:i] + block + s[i:]
+          p.write_text(s, encoding="utf-8")
+          print("done")
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/publish48.yml
+          git add index.html
+          git commit -m "Publish article 48"
+          git push
