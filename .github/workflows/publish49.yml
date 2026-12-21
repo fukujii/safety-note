@@ -34,9 +34,9 @@ jobs:
           "根拠：廃棄物の処理及び清掃に関する法律第11条第1項・第12条第2項・第5項・第12条の3第1項・第21条の3、労働安全衛生規則第540条",
           ]
           body = '<p><img src="article49/slide.jpg" alt="年末の片付けと廃棄物のイメージ" style="width:100%;border-radius:8px"></p>' + ''.join('<p>' + x + '</p>' for x in paras)
-          detail = 'a49:{tag:"元請の統括管理", title:"' + title + '", meta:"第49回 ・ 元請の統括管理", body:`' + body + '`},\n'
-          assert '\na48:{' in s, "detail anchor not found"
-          s = s.replace('\na48:{', '\n' + detail + 'a48:{', 1)
+          detail = 'a49: {tag:"元請の統括管理", tagcls:"b", title:"' + title + '", meta:"第49回 ・ 元請の統括管理", body:`' + body + '`},\n'
+          s, n = re.subn(r'\ba48:\s*\{', lambda m: detail + m.group(0), s, count=1)
+          assert n == 1, "detail anchor not found"
           assert s.count(title) >= 2
           assert 'key:"a48"' in s and 'key:"a1"' in s and 'article48/slide.jpg' in s
           p.write_text(s, encoding="utf-8")
