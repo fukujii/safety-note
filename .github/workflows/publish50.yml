@@ -1,0 +1,55 @@
+name: Publish article 50
+on:
+  push:
+    paths: [".github/workflows/publish50.yml"]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Add article 50 to index.html
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          p = pathlib.Path("index.html")
+          s = p.read_text(encoding="utf-8")
+          title = "凍結したドア・シャッター――無理に開けず、周りを確かめる"
+          if title in s or 'key:"a50"' in s:
+              print("already present")
+              sys.exit(0)
+          assert 'key:"a49"' in s and "年末の片付けと廃棄物――分別と運搬" in s and "article49/slide.jpg" in s, "article 49 not found on latest main"
+          entry = '{n:50, cat:"c4", t:"' + title + '", st:"open", key:"a50", p:"凍結したドアやシャッターを力任せに開けず、氷の付着場所、足元、開閉範囲を確かめてからゆっくり開けるための確認点を整理する。"},\n'
+          s, n = re.subn(r'(\{n:49,[^\n]*\},\n)', lambda m: m.group(1) + entry, s, count=1)
+          assert n == 1, "list anchor not found"
+          paras = [
+            "冬の朝、ドアやシャッターが凍って開かないことがあります。急いで力任せに引いたり、電動シャッターのスイッチを何度も押したりすると、突然開いて転倒し骨折したり、腰や肩を痛めたりします。また、戸やレール、モーターを傷めることもあります。まずは無理に開けず、周りを確かめることが大切です。",
+            "労働安全衛生規則第540条は、事業者に、作業場に通ずる場所と作業場内に安全な通路を設け、有効に保持することを求めています。常時使用しない避難用の出入口や通路については、第549条で、避難用である旨を表示し、容易に利用できるように保持することが求められます。凍結で出入口が開かない状態は、通行だけでなく、非常時の避難にも関わります。",
+            "現場では、ドアの下端やレール、シャッターの座板と床の接点、鍵穴の周りに氷が付いていないかを見ます。氷を取り除くときは、手袋をして、足元が滑らない位置から行います。熱湯や火を直接使うと、部材を傷めたり、溶けた水が再び凍って滑りやすくなったりするため、現場で決めた方法に従います。塩カル（塩化カルシウム）を使う場合も、まく場所と量を確かめ、手袋を着けます。塩カルは金属を腐食させるため、シャッターのレールや鉄部には、まく範囲と量を確かめ、使った後は水気を拭き取ります。",
+            "電動シャッターは、凍結したまま無理に動かさず、異音や停止があればすぐに止めて、元請負人（元請）の担当者や管理者に知らせます。開いた後も、ドアやシャッターが途中で止まらないか、閉まる途中で人が通らないかを確認します。作業中は、開閉する範囲に人を入れません。",
+            "凍結したドア・シャッターは、力で開けるものではありません。氷の場所、足元、開閉範囲の3つを確かめてから、ゆっくり開けましょう。",
+            "※本記事は一般的な実務の説明であり、個別案件の法的判断ではありません。",
+            "根拠：労働安全衛生規則第540条・第549条",
+          ]
+          body = '<p><img src="article50/slide.jpg" alt="' + title + 'のイメージ" style="width:100%;border-radius:8px"></p>' + ''.join('<p>' + x + '</p>' for x in paras)
+          detail = 'a50: {tag:"災害・ヒヤリ事例の読み解き", tagcls:"c4", title:"' + title + '", meta:"カテゴリ: 災害・ヒヤリ事例の読み解き ／ 根拠: 労働安全衛生規則第540条・第549条", body:`' + body + '`},\n'
+          s, n = re.subn(r'\ba49:\s*\{', lambda m: detail + m.group(0), s, count=1)
+          assert n == 1, "detail anchor not found"
+          assert s.count(title) >= 2
+          assert s.count('key:"a50"') == 1 and s.count("a50: {") == 1
+          assert 'key:"a49"' in s and "年末の片付けと廃棄物――分別と運搬" in s and "article49/slide.jpg" in s and "article50/slide.jpg" in s
+          p.write_text(s, encoding="utf-8")
+          print("ok")
+          PY
+      - name: Commit and remove workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/publish50.yml
+          git add index.html
+          git commit -m "Publish article 50 on HP"
+          git pull --rebase origin main
+          git push origin HEAD:main
