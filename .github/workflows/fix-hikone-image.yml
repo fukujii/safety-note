@@ -1,0 +1,25 @@
+name: fix-hikone-image
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('index.html'); s=p.read_text(encoding='utf-8')
+          old='https://assets.st-note.com/production/uploads/images/316511461/rectangle_large_type_2_2b95d9bba3cdaa2a8c1a1ed0b6bba03a.jpeg?width=1280'
+          new='https://assets.st-note.com/production/uploads/images/354076706/rectangle_large_type_2_e9edd63a6d2c46f40b7fda8f6b4d7b24.jpeg?width=1200'
+          assert s.count(old)==1
+          p.write_text(s.replace(old,new),encoding='utf-8')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/fix-hikone-image.yml
+          git add index.html
+          git commit -m "彦根ニュースの画像URLを修正"
+          git push
