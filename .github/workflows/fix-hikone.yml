@@ -1,0 +1,31 @@
+name: fix-hikone-image
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace Hikone image URL
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          assert s.count('n374268f55b11') == 1, s.count('n374268f55b11')
+          assert 'hikone-slide.jpg' not in s
+          s2, n = re.subn(r'src="https://assets\.st-note\.com[^"]+"', 'src="hikone-slide.jpg"', s, count=1)
+          assert n == 1, n
+          p.write_text(s2, encoding='utf-8')
+          print('replaced', n)
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          git rm .github/workflows/fix-hikone.yml
+          git commit -m '彦根ニュースの画像を表示できるよう修正'
+          git push
