@@ -13,22 +13,15 @@ jobs:
       - name: Insert ooyuki news into index.html
         run: |
           python3 - <<'PY'
-          import re
           p='index.html'
           s=open(p,encoding='utf-8').read()
-          print('len',len(s))
-          for m in re.finditer(r'slide',s):
-              a=max(0,m.start()-160); b=m.start()+220
-              sn=re.sub(r'data:image[^"\') ]+','DATAURI',s[a:b])
-              print('SLIDE_SNIP',sn.replace(chr(10),' ')[:380])
-              if m.start()>200000: break
-          item='<article class="news-item"><div class="news-date">2026-12-25</div><h3><a href="https://note.com/safe_ky/n/n6d3b23df1aa5" target="_blank" rel="noopener">12月26日・27日は大雪のおそれ 山陰から北陸で降雪強まる、足場の除雪と点検を</a></h3><img src="snow-slide.jpg" alt="雪の建設現場と足場" style="width:100%;height:auto;border-radius:12px;margin:8px 0;"><p>国土交通省と気象庁は12月24日、12月26日から27日にかけて強い寒気が流れ込み、北日本から西日本の日本海側を中心に大雪となるおそれがあると発表しました。山陰から北陸ではJPCZの影響で局地的に降雪が強まる可能性があります。降雪後は作業開始前に足場板・階段・手すりの除雪と凍結確認を行い、壁つなぎや手すり、中桟、幅木、昇降設備を点検してください。出典：<a href="https://www.jma.go.jp/jma/press/2612/24a/20261224.html" target="_blank" rel="noopener">大雪に対する国土交通省発表（気象庁）</a>／<a href="https://www.jma.go.jp/bosai/snow/" target="_blank" rel="noopener">気象庁「今後の雪」</a>／<a href="https://note.com/safe_ky/n/n6d3b23df1aa5" target="_blank" rel="noopener">note記事</a></p></article>'
+          item='<article class="news-item"><div class="news-date">2026年12月25日</div><h3><a href="https://note.com/safe_ky/n/n6d3b23df1aa5" target="_blank" rel="noopener">12月26日・27日は大雪のおそれ 山陰から北陸で降雪強まる、足場の除雪と点検を</a></h3><img src="snow-slide.jpg" alt="雪の建設現場と足場" style="width:100%;height:auto;border-radius:12px;margin:8px 0;"><p>国土交通省と気象庁は12月24日、12月26日から27日にかけて強い寒気が流れ込み、北日本から西日本の日本海側を中心に大雪となるおそれがあると発表しました。山陰から北陸ではJPCZの影響で局地的に降雪が強まる可能性があります。降雪後は作業開始前に足場板・階段・手すりの除雪と凍結確認を行い、壁つなぎや手すり、中桟、幅木、昇降設備を点検してください。出典：<a href="https://www.jma.go.jp/jma/press/2612/24a/20261224.html" target="_blank" rel="noopener">大雪に対する国土交通省発表（気象庁）</a>／<a href="https://www.jma.go.jp/bosai/snow/" target="_blank" rel="noopener">気象庁「今後の雪」</a>／<a href="https://note.com/safe_ky/n/n6d3b23df1aa5" target="_blank" rel="noopener">note記事</a></p></article>'
           if 'n6d3b23df1aa5' not in s:
-              anchor='<article class="news-item"><div class="news-date">2026-12-24</div>'
-              assert anchor in s, 'anchor not found'
-              s=s.replace(anchor,item+anchor,1)
+              i=s.find('<article class="news-item">')
+              assert i>=0, 'news-item not found'
+              s=s[:i]+item+s[i:]
               open(p,'w',encoding='utf-8').write(s)
-              print('inserted')
+              print('inserted at',i)
           else:
               print('already present')
           PY
