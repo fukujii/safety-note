@@ -1,0 +1,41 @@
+name: fix-ooyuki-position
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-ooyuki-position.yml'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move ooyuki news to top
+        run: |
+          python3 - <<'PY'
+          import re
+          p='index.html'
+          s=open(p,encoding='utf-8').read()
+          m=re.search(r'<article class="news-item"><div class="news-date">2026年12月25日</div>.*?</article>',s,re.S)
+          assert m, 'item not found'
+          item=m.group(0)
+          s=s.replace(item,'',1)
+          anchor='<div class="news-date">2026年12月24日</div>'
+          i=s.find(anchor)
+          print('anchor index',i)
+          if i<0:
+              i=s.find('2026年12月24日')
+              i=s.rfind('<',0,i)
+          assert i>=0
+          s=s[:i]+item+s[i:]
+          open(p,'w',encoding='utf-8').write(s)
+          print('moved')
+          PY
+      - name: Commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          rm .github/workflows/fix-ooyuki-position.yml
+          git add index.html .github/workflows/fix-ooyuki-position.yml
+          git diff --cached --quiet || git commit -m 'Move ooyuki news to top'
+          git push
