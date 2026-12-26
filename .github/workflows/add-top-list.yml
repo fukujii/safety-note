@@ -34,8 +34,11 @@ jobs:
           anchor=re.search(r'\{n:50,[^\n]*?\},',s)
           assert anchor, 'a50 anchor not found'
           s=s[:anchor.end()]+'\n'+'\n'.join(entries)+s[anchor.end():]
-          pat=r'function openArticle\(key\)\{\s*var a=ARTICLES\[key\];'
-          s2,c=re.subn(pat,'function openArticle(key){ if(key.slice(-5)===".html"){location.href=key;return;} var a=ARTICLES[key];',s,count=1)
+          pat=r'function\s+openArticle\s*\(\s*key\s*\)\s*\{'
+          s2,c=re.subn(pat,'function openArticle(key){ if(key.slice(-5)===".html"){location.href=key;return;}',s,count=1)
+          print('openArticle patched count',c)
+          if c!=1:
+              for m in re.finditer(r'openArticle',s): print(s[max(0,m.start()-80):m.start()+160].replace('\n',' '))
           assert c==1, 'openArticle patch failed'
           open('index.html','w',encoding='utf-8').write(s2)
           print('patched index.html')
