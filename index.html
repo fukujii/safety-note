@@ -364,7 +364,7 @@ section{padding-top:44px}
 <section id="categories">
 <div class="wrap">
 <div class="sec-head">
-<h2>6つのカテゴリ</h2>
+<h2>7つのカテゴリ</h2>
 <p>看板は「発注者の安全衛生」。カテゴリを選ぶと、下の記事一覧が絞り込まれます。</p>
 </div>
 <div class="cats" id="catGrid"></div>
@@ -378,7 +378,7 @@ section{padding-top:44px}
 <h2>安全衛生ニュース</h2>
 <p>建設業の安全衛生に関わる公的な発表を、出典へのリンク付きで短く紹介します。本文は要約です。正確な内容は出典でご確認ください。</p>
 </div>
-<div class="news-list"><div class="news-item"><!-- traffic-underpass-news-20261227 -->
+<div class="news-list"><article class="news-item"><div class="news-meta"><span class="news-date">2026年12月28日</span><span class="news-source">安全衛生ニュース</span></div><h3><a href="shigoto-osame.html">仕事納めは「無事故の歳末」で――片付けと火の元、最後の確認を</a></h3><p>今日で仕事納めという現場も多いはずです。建災防の「建設業年末年始労働災害防止強調期間」（12月1日〜1月15日）のスローガンは「無事故の歳末　明るい正月」。</p></article><div class="news-item"><!-- traffic-underpass-news-20261227 -->
 <article class="news-item"><div class="news-meta"><span class="news-date">2026年12月27日</span><span class="news-source">お知らせ</span></div><h3><a href="traffic.html">年末年始の交通渋滞予測【2026〜2027】ピークは12月30日と1月2〜3日</a></h3><p>NEXCO各社等の発表をもとに、年末年始の高速道路渋滞予測ピークと、現場への移動・資機材搬入・帰省時の出発時間調整のポイントをまとめました。</p></article>
 <article class="news-item"><div class="news-meta"><span class="news-date">2026年12月27日</span><span class="news-source">お知らせ</span></div><h3><a href="homecoming.html">年末年始の帰省運転――「あと少し」が一番危ない</a></h3><p>年末年始の帰省・長距離移動で増える疲労運転や居眠り運転のリスクと、出発前点検・休憩計画・同乗者との交代など、無事に帰るための準備をまとめました。</p></article>
 <article class="news-item"><div class="news-meta"><span class="news-date">2026年12月27日</span><span class="news-source">お知らせ</span></div><h3><a href="yearend-check.html">年末点検は“休む前の仕事”――現場を無事に年越しさせる確認リスト</a></h3><p>休工前の火気・電気・仮設設備・資機材の点検と、年始の作業再開時に確認すべき手順を、発注者・元請の立場で整理しました。</p></article>
@@ -776,7 +776,7 @@ var CATS = [
 {id:"c3", name:"様式・テンプレ解説", desc:"是正指示書、チェック表、手順書、報告書。書き方の型と、そのまま使える様式への入口です。"},
 {id:"c4", name:"災害・ヒヤリ事例の読み解き", desc:"墜落、重機、熱中症、火災。型別に原因と再発防止策の立て方を読み解きます。"},
 {id:"c5", name:"選任・教育の早見表", desc:"選任の要否、技能講習と特別教育の見分け方。検索され続け、古びない実務の入口です。"},
-{id:"c6", name:"現場の進め方エッセイ", desc:"是正が進まない現場をどう動かすか。経験者だけが書ける、仕組みと人の話です。"}
+{id:"c6", name:"現場の進め方エッセイ", desc:"是正が進まない現場をどう動かすか。経験者だけが書ける、仕組みと人の話です。"},{id:"c7", name:"家庭の安全", desc:"家庭での転倒・火災・熱中症など、暮らしの安全を守るための確認事項をまとめます。"}
 ];
 var CATNAME = {}; CATS.forEach(function(c){ CATNAME[c.id]=c.name;});
 
@@ -836,7 +836,7 @@ var LIST = [
 {n:52,cat:"c4",t:"凍結路面は“見えない危険”――冬の現場で転倒・スリップ事故を防ぐ",st:"open",key:"frozen.html",p:"凍結路面による転倒・スリップ事故を防ぐため、凍結しやすい場所、歩行時・車両運転時の注意、現場管理のポイントをまとめました。"},
 {n:53,cat:"c2",t:"年末点検は“休む前の仕事”――現場を無事に年越しさせる確認リスト",st:"open",key:"yearend-check.html",p:"年末年始の休業前に、電源・火気、水回り、仮設物、機械・燃料、施錠、記録と引き継ぎまで。現場を無事に年越しさせる年末点検の確認リストをまとめました。"},
 {n:54,cat:"c4",t:"年末年始の帰省運転――「あと少し」が一番危ない",st:"open",key:"homecoming.html",p:"年末年始の帰省運転は疲労・渋滞・雪道・暗さが重なります。出発前に休憩の判断を決めておくことが事故防止につながります。"},
-{n:55,cat:"c4",t:"年末年始の交通渋滞予測【2026〜2027】ピークは12月30日と1月2〜3日",st:"open",key:"traffic.html",p:"NEXCO3社発表の年末年始（2026年12月25日〜2027年1月5日）高速道路渋滞予測。下りピークは12月30日、上りは1月2〜3日。10km以上の渋滞は248回、昨年度比約1"},
+{n:55,cat:"c4",t:"年末年始の交通渋滞予測【2026〜2027】ピークは12月30日と1月2〜3日",st:"open",key:"traffic.html",p:"NEXCO3社発表の年末年始（2026年12月25日〜2027年1月5日）高速道路渋滞予測。下りピークは12月30日、上りは1月2〜3日。10km以上の渋滞は248回、昨年度比約1"},{n:56,cat:"c2",t:"仕事納めは「無事故の歳末」で――片付けと火の元、最後の確認を",st:"open",key:"shigoto-osame.html",p:"今日で仕事納めという現場も多いはずです。建災防の「建設業年末年始労働災害防止強調期間」（12月1日〜1月15日）のスローガンは「無事故の歳末　明るい正月」。"},
 ];
 
 var ARTICLES = {
