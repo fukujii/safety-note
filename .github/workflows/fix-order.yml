@@ -1,0 +1,27 @@
+name: fix-order
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-order.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix order
+        run: |
+          python3 - <<'PY'
+          import re
+          s=open('index.html',encoding='utf-8').read()
+          s2,n=re.subn(r'(\{n:60,[^\n]*\},\n)(\{n:59,[^\n]*\},)', r'\2\n\1', s, count=1)
+          print('swapped',n)
+          open('index.html','w',encoding='utf-8').write(s2)
+          PY
+          rm .github/workflows/fix-order.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html .github/workflows/fix-order.yml
+          git commit -m '記事一覧の並びを59→60に修正'
+          git push
