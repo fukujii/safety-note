@@ -55,16 +55,10 @@ jobs:
           s2,n=re.subn(r'(\{n:59,cat:"c7")', entry+r'\1', s, count=1)
           assert n==1, 'article anchor not found'
           s=s2
-          news='<li class="news-item"><a class="news-link" href="stove.html"><span class="news-date">2026年12月29日</span><span class="news-title">寝る前に消したか？――こたつ・ストーブの火の元</span><span class="news-summary">冬の暖房器具の火事で怖いのが、消し忘れと、燃えやすいものへの接触です。</span></a></li>\n'
-          done=False
-          for pat,repl in [(r'(<ul class="news-list">)',r'\1\n'+news),(r'(<li class="news-item">)',news+r'\1'),(r'(<a class="news-link" href="datsuisho\.html">)',news+r'\1')]:
-              s2,n=re.subn(pat,repl,s,count=1)
-              if n==1:
-                  s=s2; done=True; print('news anchor',pat); break
-          if not done:
-              i=s.find('安全衛生ニュース')
-              print('CONTEXT',repr(s[i-200:i+1200]))
-              raise SystemExit('news anchor not found')
+          news='<article class="news-item"><div class="news-meta"><span class="news-date">2026年12月29日</span><span class="news-source">家庭の安全</span></div><h3><a href="stove.html">寝る前に消したか？――こたつ・ストーブの火の元</a></h3><p>冬の暖房器具の火事で怖いのが、消し忘れと、燃えやすいものへの接触です。寝る前と出かける前に、指差し確認を習慣にしましょう。</p></article>'
+          anchor='<div class="news-list">'
+          assert anchor in s, 'news anchor not found'
+          s=s.replace(anchor, anchor+news, 1)
           s=s.replace('全59記事','全60記事')
           open('index.html','w',encoding='utf-8').write(s)
           print('done')
