@@ -1,0 +1,72 @@
+name: add-mochi
+on:
+  push:
+    paths:
+      - '.github/workflows/add-mochi.yml'
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add mochi article
+        run: |
+          python3 - <<'PY'
+          import re
+          html = '''<!DOCTYPE html>
+          <html lang="ja">
+          <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>その餅、ちょっと大きくない？――正月の窒息を防ぐ｜発注者と元請の安全衛生ノート</title>
+          <meta name="description" content="正月の餅による窒息を防ぐため、餅は小さく切り、よく噛んで、家族と一緒にゆっくり食べましょう。">
+          <link rel="canonical" href="https://fukujii.github.io/safety-note/mochi.html">
+          <meta property="og:type" content="article">
+          <meta property="og:site_name" content="発注者と元請の安全衛生ノート">
+          <meta property="og:title" content="その餅、ちょっと大きくない？――正月の窒息を防ぐ">
+          <meta property="og:description" content="正月の餅による窒息を防ぐため、餅は小さく切り、よく噛んで、家族と一緒にゆっくり食べましょう。">
+          <meta property="og:url" content="https://fukujii.github.io/safety-note/mochi.html">
+          <meta property="og:image" content="https://fukujii.github.io/safety-note/images/mochi-slide-v2.jpg">
+          <meta name="twitter:card" content="summary_large_image">
+          <link rel="stylesheet" href="style.css">
+          </head>
+          <body class="article">
+          <main class="article-body">
+          <h1>その餅、ちょっと大きくない？――正月の窒息を防ぐ</h1>
+          <img class="article-image" src="images/mochi-slide-v2.jpg" alt="その餅、ちょっと大きくない？――正月の窒息を防ぐ">
+          <p>正月の雑煮や焼き餅。毎年、餅を喉に詰まらせる事故が起きます。高齢の方は噛む力や飲み込む力が弱くなりがちで、粘りの強い餅は特に注意が必要です。</p>
+          <p>一つ、餅は小さく切る。よく噛んで、飲み込んでから次の一口。入れ歯の方は、合っているかも確かめてください。</p>
+          <p>二つ、食べる前に汁物やお茶で喉を潤す。テレビを見ながら、話しながらの「ながら食べ」も避けましょう。</p>
+          <p>三つ、一人で食べない。家族と一緒に食べて、様子を見合いましょう。</p>
+          <p>もし詰まらせて、咳ができるなら、咳を続けさせます。声や咳が出ないときは、119番を頼み、すぐに肩甲骨の間を手のひらの付け根で強く叩きます。出なければ腹部突き上げ（妊婦と1歳未満は除く）。反応がなくなったら胸骨圧迫を始めてください。掃除機で吸うような方法は勧められていません。</p>
+          <p>正月の食卓は、急がず、ゆっくり。餅は小さく、よく噛んで。</p>
+          <div class="article-nav">
+          <a href="index.html">← トップへ戻る</a>
+          <a href="https://note.com/safe_ky">noteで読む</a>
+          </div>
+          </main>
+          </body>
+          </html>
+          '''
+          open('mochi.html','w',encoding='utf-8').write(html)
+          s=open('index.html',encoding='utf-8').read()
+          assert 'mochi.html' not in s, 'already added'
+          entry='{n:62,cat:"c7",t:"その餅、ちょっと大きくない？――正月の窒息を防ぐ",st:"open",key:"mochi.html",p:"正月の餅による窒息を防ぐため、餅は小さく切り、よく噛んで、家族と一緒にゆっくり食べましょう。"},\n'
+          s2,n=re.subn(r'(\{n:61,)', entry+r'\1', s, count=1)
+          assert n==1, 'article anchor not found'
+          s=s2
+          news='<article class="news-item"><div class="news-meta"><span class="news-date">2026年12月29日</span><span class="news-source">家庭の安全</span></div><h3><a href="mochi.html">その餅、ちょっと大きくない？――正月の窒息を防ぐ</a></h3><p>正月の餅による窒息を防ぐため、餅は小さく切り、よく噛んで、家族と一緒にゆっくり食べましょう。</p></article>'
+          anchor='<div class="news-list">'
+          assert anchor in s, 'news anchor not found'
+          s=s.replace(anchor, anchor+news, 1)
+          s=s.replace('全61記事','全62記事')
+          open('index.html','w',encoding='utf-8').write(s)
+          print('done')
+          PY
+          rm .github/workflows/add-mochi.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add mochi.html index.html .github/workflows/add-mochi.yml
+          git commit -m '記事62「その餅、ちょっと大きくない？――正月の窒息を防ぐ」を追加'
+          git push
