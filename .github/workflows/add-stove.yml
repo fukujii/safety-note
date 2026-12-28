@@ -1,0 +1,71 @@
+name: add-stove
+on:
+  push:
+    paths:
+      - '.github/workflows/add-stove.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add stove article
+        run: |
+          python3 - <<'PY'
+          import re
+          html = '''<!DOCTYPE html>
+          <html lang="ja">
+          <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>寝る前に消したか？――こたつ・ストーブの火の元｜発注者と元請の安全衛生ノート</title>
+          <meta name="description" content="冬の暖房器具の火事で怖いのが、消し忘れと、燃えやすいものへの接触です。こたつ・ストーブの火の元確認を、寝る前・出かける前の習慣にしましょう。">
+          <link rel="canonical" href="https://fukujii.github.io/safety-note/stove.html">
+          <meta property="og:type" content="article">
+          <meta property="og:site_name" content="発注者と元請の安全衛生ノート">
+          <meta property="og:title" content="寝る前に消したか？――こたつ・ストーブの火の元">
+          <meta property="og:description" content="冬の暖房器具の火事で怖いのが、消し忘れと、燃えやすいものへの接触です。こたつ・ストーブの火の元確認を、寝る前・出かける前の習慣にしましょう。">
+          <meta property="og:url" content="https://fukujii.github.io/safety-note/stove.html">
+          <meta property="og:image" content="https://fukujii.github.io/safety-note/images/stove-slide-v3.jpg">
+          <meta name="twitter:card" content="summary_large_image">
+          <link rel="stylesheet" href="style.css">
+          </head>
+          <body>
+          <main class="article">
+          <h1>寝る前に消したか？――こたつ・ストーブの火の元</h1>
+          <img class="article-image" src="images/stove-slide-v3.jpg" alt="寝る前に消したか？――こたつ・ストーブの火の元">
+          <p>冬の暖房器具の火事で怖いのが、消し忘れと、燃えやすいものへの接触です。こたつに布団を押し込む、中で洗濯物を乾かす、ストーブの近くに干す。寝ている間だと気づくのが遅れ、大きな火事になることがあります。</p>
+          <p>一つ、寝る前と出かける前に、指差し確認。「ストーブ、消えた。こたつ、切った」と声に出すと、消し忘れを防ぎやすくなります。</p>
+          <p>二つ、ストーブやファンヒーターの周りに燃えるものを置かない。洗濯物、カーテン、紙類、スプレー缶は離す。給油は火を消してから。タンクのふたはしっかり締めます。</p>
+          <p>三つ、こたつで寝ない。低温やけどの危険もあります。眠くなったら電源を切って布団へ。電源コードは踏んだり折り曲げたりしないこと。</p>
+          <p>現場の火の元確認と同じです。最後に確認する人を決めて、声に出して確かめる。家庭でも習慣にしましょう。</p>
+          <div class="article-nav">
+          <a href="index.html">← トップへ戻る</a>
+          <a href="https://note.com/safe_ky">noteで読む</a>
+          </div>
+          </main>
+          </body>
+          </html>
+          '''
+          open('stove.html','w',encoding='utf-8').write(html)
+          s=open('index.html',encoding='utf-8').read()
+          assert 'stove.html' not in s, 'already added'
+          entry='{n:60,cat:"c7",t:"寝る前に消したか？――こたつ・ストーブの火の元",st:"open",key:"stove.html",p:"冬の暖房器具の火事で怖いのが、消し忘れと、燃えやすいものへの接触です。"},\n'
+          s2,n=re.subn(r'(\{n:59,cat:"c7")', entry+r'\1', s, count=1)
+          assert n==1, 'article anchor not found'
+          s=s2
+          news='      <li class="news-item"><a class="news-link" href="stove.html"><span class="news-date">2026年12月29日</span><span class="news-title">寝る前に消したか？――こたつ・ストーブの火の元</span><span class="news-summary">冬の暖房器具の火事で怖いのが、消し忘れと、燃えやすいものへの接触です。</span></a></li>\n'
+          s2,n=re.subn(r'(<ul class="news-list">\n)', r'\1'+news, s, count=1)
+          assert n==1, 'news anchor not found'
+          s=s2
+          s=s.replace('全59記事','全60記事')
+          open('index.html','w',encoding='utf-8').write(s)
+          print('done')
+          PY
+          rm .github/workflows/add-stove.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add stove.html index.html .github/workflows/add-stove.yml
+          git commit -m '記事60「寝る前に消したか？――こたつ・ストーブの火の元」を追加'
+          git push
